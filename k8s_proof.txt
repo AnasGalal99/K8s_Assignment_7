@@ -1,0 +1,28 @@
+--- Task 1: nodeName Pod ---
+NAME            READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+static-pinned   1/1     Running   0          4m47s   10.244.2.121   minikube   <none>           <none>
+
+--- Task 2: NodeSelector & Pending Status ---
+NAME            READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+selector-demo   1/1     Running   0          2m2s   10.244.2.122   minikube   <none>           <none>
+NAME               READY   STATUS    RESTARTS   AGE
+pending-selector   0/1     Pending   0          63s
+
+--- Task 3: NoExecute Eviction Proof ---
+evict-me           1/1     Terminating   0          34s
+
+--- Task 5: QoS Classes Verification ---
+affinity-demo	BestEffort
+besteffort-pod	BestEffort
+burstable-pod	Burstable
+guaranteed-pod	Guaranteed
+pending-selector	BestEffort
+selector-demo	BestEffort
+static-pinned	BestEffort
+web-0	BestEffort
+web-1	BestEffort
+web-2	BestEffort
+with-toleration	BestEffort
+
+--- Task 7: Static Pod Proof ---
+static-nginx-minikube   1/1     Running   0          31s     10.244.2.243   minikube   <none>           <none>
